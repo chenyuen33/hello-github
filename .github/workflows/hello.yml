@@ -1,0 +1,45 @@
+name: Hello GitHub Actions
+
+# 触发条件：每次向 main 分支推送代码时自动运行
+on:
+  push:
+    branches: [main]
+
+# 所有任务共用的权限设置（默认即可读取仓库内容）
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    name: Say Hello & Inspect Repo
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 打印欢迎信息
+        run: |
+          echo "=========================================="
+          echo "  Hello from GitHub Actions! 🚀"
+          echo "  触发者: ${{ github.actor }}"
+          echo "  仓库:   ${{ github.repository }}"
+          echo "  提交:   ${{ github.sha }}"
+          echo "  时间:   $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "=========================================="
+
+      - name: 列出仓库文件
+        run: |
+          echo "仓库根目录文件："
+          ls -la
+          echo
+          echo "当前工作目录：$(pwd)"
+
+      - name: 显示运行环境信息
+        run: |
+          echo "操作系统: $RUNNER_OS"
+          echo "架构:     $RUNNER_ARCH"
+          echo "临时目录: $RUNNER_TEMP"
+          echo "工作空间: $GITHUB_WORKSPACE"
+
+      - name: 结束标记
+        run: echo "✅ Workflow 运行完成！"
